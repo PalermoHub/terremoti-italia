@@ -1,4 +1,5 @@
 import { t } from '../core/i18n.js';
+import { registraTooltipStrati } from '../core/tooltip.js';
 
 // Vulcano Marsili: il più grande edificio vulcanico sottomarino d'Europa, nel Tirreno meridionale
 // (circa 39,27° N, 14,40° E; cima a ~450 m sotto il livello del mare). Posizione approssimata al centro dell'edificio.
@@ -52,6 +53,16 @@ export default {
       layout: { visibility: 'none', 'text-field': ['get', 'nome'], 'text-size': 13, 'text-offset': [0, 1.4], 'text-anchor': 'top', 'text-font': ['Noto Sans Bold'] },
       paint: { 'text-color': '#7f1d1d', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 },
     });
+    registraTooltipStrati(map, [{
+      layers: [PUNTO], icona: 'terremoto', sezione: 'Vulcano Marsili', colore: () => '#d62828',
+      modello: () => ({
+        titolo: t('placcheVulcani.titolo'),
+        sottotitolo: t('placcheVulcani.sottotitolo'),
+        elenco: ['dimensioni', 'altezza', 'cima', 'eta', 'attivita'].map(k => ({ testo: t(`placcheVulcani.info.${k}`) })),
+      }),
+    }]);
+    map.on('mouseenter', PUNTO, () => { map.getCanvas().style.cursor = 'pointer'; });
+    map.on('mouseleave', PUNTO, () => { map.getCanvas().style.cursor = ''; });
   },
   legendaPannello: '.lg-placche-vulcani',
   strati: [{
