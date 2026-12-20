@@ -381,6 +381,8 @@
   "placche.nonDisponibile": "Data not available.",
   "lbl.Margini di placca": "Plate boundaries",
   "lbl.I margini tra le placche tettoniche nell'area dell'app: dorsali, subduzioni e collisioni, faglie trasformi.": "The boundaries between tectonic plates in the app area: ridges, subduction and collision zones, transform faults.",
+  "placcheVulcani.titolo": "Marsili volcano",
+  "placcheVulcani.nota": "Europe's largest submarine volcano, in the southern Tyrrhenian Sea (about 39.27° N, 14.40° E). Approximate position.",
   "placcheStrutture.titolo": "Apennine fronts",
   "placcheStrutture.tipo.sovrascorrimento": "Thrust",
   "placcheStrutture.tipo.contatto": "Tectonic contact",
